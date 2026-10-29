@@ -6,7 +6,7 @@ hl.workspace_rule({ workspace = "3", monitor = MONITOR1, default = true, persist
 hl.workspace_rule({ workspace = "4", monitor = MONITOR2, default = true, persistent = true })
 hl.workspace_rule({ workspace = "5", monitor = MONITOR2, default = true, persistent = true })
 hl.workspace_rule({ workspace = "6", monitor = MONITOR2, default = true, persistent = true })
-hl.workspace_rule({ workspace = "name:gaming", monitor = PRIMARY_MONITOR, default = true })
+hl.workspace_rule({ workspace = GAMING_WORKSPACE, default_name = "gaming", monitor = PRIMARY_MONITOR, default = true })
 -- hl.workspace_rule({ workspace = "7", monitor = MONITOR2, default = true, persistent = true })
 -- hl.workspace_rule({ workspace = "8", monitor = MONITOR2, default = true, persistent = true })
 -- hl.workspace_rule({ workspace = "9", monitor = MONITOR2, default = true, persistent = true })
