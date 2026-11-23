@@ -93,11 +93,10 @@ hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind("XF86Calculator", hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(launchPrefix .. BROWSER))
-hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
+hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. "plasma-systemmonitor"))
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle"))
 hl.bind(mainMod .. " + X", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center"))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"))
-hl.bind("CTRL + SHIFT + Space", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher"))
 hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo"))
 
 ------------------------
@@ -134,10 +133,20 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"),
 -------------------
 
 -- Screen Capture
+local snd = "/usr/share/sounds/freedesktop/stereo/camera-shutter.oga"
+
+local function shot(mode)
+	return [[D="$HOME/Pictures/Screenshots"; F="screenshot-$(date +%Y-%m-%d_%H-%M-%S).png"; mkdir -p "$D"; hyprshot -s ]]
+		.. mode
+		.. [[ -o "$D" -f "$F"; [ -f "$D/$F" ] && { wl-copy < "$D/$F"; notify-send -u low -t 1000 -i "$D/$F" "Screenshot Taken"; pw-play ]]
+		.. snd
+		.. [[; }]]
+end
+
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a -n"))
-hl.bind("Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscreen"))
-hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
+hl.bind("Print", hl.dsp.exec_cmd(shot("-m output -m active")))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(shot("-m window")))
+hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(shot("-m region")))
 
 -- Theming and Wallpaper
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"))

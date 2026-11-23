@@ -6,8 +6,9 @@ hl.config({
 		accel_profile = "flat",
 		numlock_by_default = true,
 		kb_layout = "br",
+		kb_variant = "abnt2",
 		kb_options = "terminate:ctrl_alt_bksp",
-		kb_model = "microsoftpro",
+		kb_model = "abnt2",
 	},
 	-- Uncomment the section below to enable software cursors; this can help with cursor display or behavior issues
 	-- cursor = {

@@ -24,7 +24,10 @@ hl.window_rule({
 	content = "game",
 	sync_fullscreen = true,
 })
-hl.window_rule({ match = { class = gamingApps }, workspace = gamingWorkspace })
+hl.window_rule({
+	match = { class = gamingApps, title = "negative:^Battle\\.net.*$" },
+	workspace = gamingWorkspace,
+})
 hl.window_rule({ match = { class = "^(steam)$", title = "^(Friends List)$" }, float = true })
 hl.window_rule({
 	match = { class = "^(steam)$", title = "^(Launching\\.{3})$" },
@@ -35,7 +38,7 @@ hl.window_rule({
 hl.window_rule({
 	match = {
 		class = gamingApps,
-		title = "^(.+)$",
+		title = "negative:^(Battle\\.net.*)?$",
 		initial_title = "negative:^(.*\\\\home\\\\.*)$",
 	},
 	content = "game",
@@ -55,13 +58,19 @@ hl.window_rule({
 	fullscreen_state = 0,
 	workspace = gamingWorkspace,
 })
+
 hl.window_rule({
+	name = "battlenet",
 	match = {
-		title = "^Battle\\.net$",
+		class = "^steam_app_faugus.*$",
+		title = "^Battle\\.net.*$",
 	},
 	float = true,
+	center = true,
+	no_initial_focus = true,
+	fullscreen_state = 0,
+	monitor = PRIMARY_MONITOR,
 })
-
 -- Apps
 hl.window_rule({
 	match = { class = "^(.*\\.exe)$", float = true },
@@ -69,6 +78,15 @@ hl.window_rule({
 	center = true,
 	fullscreen_state = 0,
 })
+
+hl.window_rule({
+	match = { class = "^(.*satty.*)$", title = "^(Satty)$" },
+	min_size = { "max(monitor_w, monitor_h)*0.35", "min(monitor_w, monitor_h)*0.35" },
+	float = true,
+	pin = true,
+	stay_focused = true,
+})
+
 hl.window_rule({ match = { class = "^(.*[Ll]auncher.*)$" }, float = true, monitor = PRIMARY_MONITOR })
 hl.window_rule({ match = { class = "^(vesktop|discord)$" }, monitor = PRIMARY_MONITOR })
 hl.window_rule({
@@ -77,6 +95,13 @@ hl.window_rule({
 	size = { "max(monitor_w, monitor_h)*0.17", "min(monitor_w, monitor_h)*0.43" },
 })
 hl.window_rule({ match = { class = "^(org\\.kde\\.keditfiletype)$" }, float = true })
+hl.window_rule({
+	match = {
+		class = "^(org\\.kde\\.plasma.systemmonitor)$",
+	},
+	size = { "max(monitor_w, monitor_h)*0.60", "min(monitor_w, monitor_h)*0.60" },
+	float = true,
+})
 hl.window_rule({
 	match = { class = "^(org\\.kde\\.ark)$" },
 	size = { "max(monitor_w, monitor_h)*0.40", "min(monitor_w, monitor_h)*0.40" },
