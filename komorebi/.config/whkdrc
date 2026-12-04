@@ -86,11 +86,11 @@ alt + 7                 : komorebic focus-workspaces 6
 alt + 8                 : komorebic focus-workspaces 7
 
 # Move windows across workspaces
-alt + shift + 1         : komorebic move-to-workspace 0;
-alt + shift + 2         : komorebic move-to-workspace 1;
-alt + shift + 3         : komorebic move-to-workspace 2;
-alt + shift + 4         : komorebic move-to-workspace 3;
-alt + shift + 5         : komorebic move-to-workspace 4;
-alt + shift + 6         : komorebic move-to-workspace 5;
-alt + shift + 7         : komorebic move-to-workspace 6;
-alt + shift + 8         : komorebic move-to-workspace 7;
+alt + shift + 1         : komorebic move-to-workspace 0; komorebic focus-workspaces 0
+alt + shift + 2         : komorebic move-to-workspace 1; komorebic focus-workspaces 1
+alt + shift + 3         : komorebic move-to-workspace 2; komorebic focus-workspaces 2
+alt + shift + 4         : komorebic move-to-workspace 3; komorebic focus-workspaces 3
+alt + shift + 5         : komorebic move-to-workspace 4; komorebic focus-workspaces 4
+alt + shift + 6         : komorebic move-to-workspace 5; komorebic focus-workspaces 5
+alt + shift + 7         : komorebic move-to-workspace 6; komorebic focus-workspaces 6
+alt + shift + 8         : komorebic move-to-workspace 7; komorebic focus-workspaces 7
