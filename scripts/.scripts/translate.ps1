@@ -7,6 +7,7 @@ Add-Type -AssemblyName System.Windows.Forms, System.Drawing
 
 $Config = "$HOME\.scripts\translate_langs.conf"
 $Langs = 'pt-BR', 'en', 'es', 'fr', 'de', 'it', 'ja', 'zh'
+$NotificationMS = 2000
 
 # base16 paraiso, same as komorebi
 $Bg = [Drawing.ColorTranslator]::FromHtml('#2f1e2e')
@@ -17,7 +18,7 @@ $Font = [Drawing.Font]::new('Segoe UI', 11)
 $Tray = [Windows.Forms.NotifyIcon]@{ Icon = [Drawing.SystemIcons]::Information; Visible = $true }
 
 # notify-send, but with windows notifications
-function Notify([string]$Title, [string]$Text, [int]$TimeMs = 5000) {
+function Notify([string]$Title, [string]$Text, [int]$TimeMs = 2000) {
     $Tray.ShowBalloonTip($TimeMs, $Title, $Text, 'None')
     $script:NotifyTimeMs = $TimeMs
 }
@@ -122,12 +123,6 @@ try {
     }
 
     if (-not $Text -or -not $Text.Trim()) { exit }
-
-    # count words
-    $WordCount = ($Text -split '\s+' | Where-Object { $_ }).Count
-
-    # notification time based on word count
-    $TimeMs = [Math]::Clamp($WordCount * 1000, 2000, 10000)
 
     # translate, same google endpoint used by translate-shell (trans)
     try {

@@ -3,7 +3,13 @@ return {
   ---@module "csvview"
   ---@type CsvView.Options
   opts = {
-    parser = { comments = { '#', '//' } },
+    parser = {
+      comments = { '#', '//' },
+      -- Only force tab for .tsv; .csv files fall through to auto-detection
+      -- among the default fallbacks (',', '\t', ';', '|', ':', ' ').
+      -- `ft` replaces (not merges with) the default table, which pins csv = ','.
+      delimiter = { ft = { tsv = '\t' } },
+    },
     keymaps = {
       -- Text objects for selecting fields
       textobject_field_inner = { 'if', mode = { 'o', 'x' } },

@@ -21,3 +21,4 @@ alias v="nvim"
 alias z="cd"
 
 export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/development/flutter/bin:$PATH"
